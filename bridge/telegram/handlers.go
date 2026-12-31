@@ -584,6 +584,9 @@ func (b *Btelegram) handleQuote(message, quoteNick, quoteMessage string) string 
 			format = "{MESSAGE} (re [T] {QUOTENICK} {QUOTEMESSAGE})"
 		}
 	}
+	// Keep the quote on one line: bridges like sshchat prefix every line with the
+	// sender, so the rest of a multiline quote would look like the replier's own words.
+	quoteMessage = strings.Join(strings.Fields(quoteMessage), " ")
 	quoteMessagelength := len([]rune(quoteMessage))
 	if b.GetInt("QuoteLengthLimit") != 0 && quoteMessagelength >= b.GetInt("QuoteLengthLimit") {
 		runes := []rune(quoteMessage)
